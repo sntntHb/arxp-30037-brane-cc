@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization or adversarial trace verifier, please cite it using these metadata."
+title: "Formal Lean 4.36.0 No-Go Theorems, Codimension Uniqueness & Adversarial Trace Verifier for Non-BPS Brane SUSY Breaking and the Cosmological Constant (ARXP-30037)"
+type: software
+authors:
+  - alias: "sntntHb"
+version: "1.0.0"
+date-released: "2026-12-01"
+repository-code: "https://github.com/sntntHb/arxp-30037-brane-cc"
+license: "MIT"
+keywords:
+  - "cosmological constant"
+  - "brane supersymmetry breaking"
+  - "Coleman-Weinberg"
+  - "Lean 4"
+  - "formal verification"
+  - "ARXP-30037"

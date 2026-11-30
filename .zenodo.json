@@ -1,0 +1,35 @@
+{
+  "title": "Formal Lean 4.36.0 No-Go Theorems, Codimension Uniqueness & Adversarial Trace Verifier for Non-BPS Brane SUSY Breaking and the Cosmological Constant (ARXP-30037)",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "sntntHb"
+    }
+  ],
+  "description": "Machine-checked pure Lean 4.36.0 core formalization (BraneCosmologicalConstant.lean, zero external imports, 453 declarations, zero sorry, standard axioms [propext, Classical.choice, Quot.sound] only), exact-rational verification suite (verify_arxp_30037.py), and deterministic adversarial trace verifier (verify_adversarial_traces.py) addressing C. Schmidhuber's open problem on non-BPS brane supersymmetry breaking and the cosmological constant (arXiv:hep-th/0104131v1, problem ARXP-30037). Proves: (1) unique topological codimension n=2 from c_brane(n) = 4(2-n)/(n+2) = 0 and Casimir exponent 4 + 8/n = 8; (2) discrete warped divergence-zero integrability no-go on finite graphs and 6D Einstein-Maxwell rugby-ball flux-quantization rigidity (beta^2 = 1/25, destroyed by brane tension shifts); (3) 4-step tau-hierarchy, Str M^2 = 0 necessity, and strict-convexity Coleman-Weinberg AdS no-go for massless graviton plus uniform bulk fermions, contrasted with an explicit split-fermion dS witness (Str M^4 = -11/4); (4) Kaluza-Klein tower amplification bounds and correction of the printed +V(x) tachyonic sign in the 1D Neumann Schrodinger toy model; and (5) Eot-Wash 2020 exclusion of 0.5-5 meV regimes and exact rational bounds [5.112, 19.733] meV for the surviving 10-38.6 um window. Open boundary explicitly recorded: non-perturbative UV string-loop completion and experimental micron-scale fifth-force measurements in 10-38.6 um remain open.",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "cosmological constant",
+    "brane supersymmetry breaking",
+    "supergravity",
+    "SLED",
+    "Coleman-Weinberg",
+    "codimension two",
+    "Lean 4",
+    "formal verification",
+    "ARXP-30037"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:hep-th/0104131v1",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://github.com/Okidoki9903/unsolved-science/pull/2773",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

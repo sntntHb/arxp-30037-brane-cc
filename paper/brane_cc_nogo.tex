@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Formal Lean 4 No-Go Theorems, Codimension Uniqueness, and Spectral Obstructions in Non-BPS Brane SUSY-Breaking Cosmological Constant Scenarios\\(Problem ARXP-30037 / \texttt{hep-th/0104131v1})}
+\author{sntntHb}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained, machine-checked Lean~4.36.0 core formalization (\texttt{BraneCosmologicalConstant.lean}, zero external imports, 453 declarations, standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only) together with an exact-rational and adversarial trace verifier covering the classical, one-loop, Kaluza--Klein, and short-distance gravitational obstructions identified by Schmidhuber (\texttt{arXiv:hep-th/0104131v1}) for non-BPS brane supersymmetry breaking. Within the two-derivative supergravity and one-loop effective field theory framework, we formally prove topological codimension $n=2$ uniqueness ($c_{\mathrm{brane}}(n) = 4(2-n)/(n+2) = 0$ and $e_{\mathrm{Cas}}(n) = 4 + 8/n = 8 \iff n=2$), discrete warped integrability rigidity on finite graphs, 6D Einstein--Maxwell rugby-ball flux-quantization rigidity ($\beta^2 = N^2 \kappa_6^4 \rho_6 / (2e^2)$, destroyed by tension shifts), the $\mathrm{Str}\,M^2 = 0$ hierarchy requirement, a general strict-convexity Coleman--Weinberg AdS no-go theorem for degenerate bulk fermions paired with a massless graviton (contrasted with an explicit split-fermion dS witness $\mathrm{Str}\,M^4 = -11/4$), KK amplification bounds, correction of the printed tachyonic sign in the 1D Neumann Schr\"odinger toy model, and rational E\"ot-Wash~2020 bounds ($5.112 < m < 19.733\ \mathrm{meV}$ for the surviving $10$--$38.6\ \mu\mathrm{m}$ window). Non-perturbative UV string completion and experimental micron-scale gravity measurements remain open outside EFT formalization.
+\end{abstract}
+
+\section{Discrete Algebraic Core and Strict Jensen Inequality}
+In \texttt{BraneCosmologicalConstant.lean} (Section~1), we formalize finite rational inner-product identities, the Lagrange sum-of-squares identity (\texttt{lagrange\_sum\_sq\_identity}), and weak/strict finite Jensen inequalities (\texttt{strict\_jensen\_finite}) over non-uniform spectra without external Mathlib dependencies.
+
+\section{Codimension $n=2$ Uniqueness and 6D Warped Rigidity}
+\begin{theorem}[Codimension-Two Uniqueness]
+For codimension $n \ge 1$, the localized 3-brane Ricci trace coefficient $c_{\mathrm{brane}}(n) = \frac{4(2-n)}{n+2}$ vanishes if and only if $n = 2$ ($c_{\mathrm{brane}}(1) = 4/3 > 0$, while $c_{\mathrm{brane}}(n) < 0$ for $n \ge 3$). Jointly requiring Casimir scaling $e_{\mathrm{Cas}}(n) = 4 + 8/n = 8$ also uniquely selects $n = 2$ (\texttt{dimension\_two\_unique\_classical\_and\_casimir}).
+\end{theorem}
+
+On any closed finite weighted graph modeling compactified transverse geometry, discrete divergence cancellation (\texttt{FiniteWarpedGraph.discrete\_divergence\_zero}) locks the 4D curvature modulus $k^2$, forbids flatness for sign-definite bulk profiles, and permits brane-tension-shift invariance iff $n=2$. In 6D Einstein--Maxwell rugby-ball compactifications, Dirac flux quantization $2e\beta a^2 B = N$ locks $\beta^2 = N^2 \kappa_6^4 \rho_6 / (2e^2)$ at $\lambda_4 = 0$, so any tension asymmetry ($\beta_1 \ne \beta_2$) at fixed flux $N$ destroys 4D flatness (\texttt{rugby\_ball\_tension\_shift\_destroys\_flatness}).
+
+\section{One-Loop Supertrace Obstructions and Coleman--Weinberg AdS No-Go}
+\begin{theorem}[Strict-Convexity AdS No-Go]
+Suppose a spectrum satisfies $\mathrm{Str}\,1 = 0$, $\mathrm{Str}\,M^2 = 0$, contains at least one massless bosonic degree of freedom ($0 \in \mathrm{bosons}$, the 4D graviton), and has degenerate bulk fermions $m_F^2 > 0$. Then $\mathrm{Str}\,M^4 \ge 0$ (strictly positive unless all bosons are degenerate) and for every strictly convex potential $\phi$ (including Coleman--Weinberg), $\sum \phi(m_F^2) < \sum \phi(m_B^2)$, forcing $\rho_{\mathrm{net}} < 0$ (AdS) (\texttt{strict\_convex\_cw\_uniform\_fermion\_ads\_nogo}).
+\end{theorem}
+
+An explicit rational witness with non-degenerate fermions (\texttt{bs = [0,0,2,2]}, \texttt{fs = [1/4,1/4,1/4,13/4]}) achieves $\mathrm{Str}\,M^2 = 0$ and $\mathrm{Str}\,M^4 = -11/4 < 0$ (\texttt{explicit\_split\_fermion\_dS\_witness}), demonstrating the precise spectral mechanism required to evade the AdS no-go.
+
+\section{KK Amplification, Schr\"odinger Sign Correction, and Experimental Window}
+We formalize KK amplification factors ($\tau^{-2}$ and $\tau^{-4}$), prove that the printed $+V(x)$ sign in Eqs.~(17)--(18) of \texttt{hep-th/0104131v1} yields a tachyonic ground state $m_0^2 < 0$ while the intended repulsive barrier obeys $0 \le m_0^2 \le V_0\varepsilon/L$, and verify E\"ot-Wash~2020 (\texttt{arXiv:2002.11761}, $\lambda \le 38.6\ \mu\mathrm{m}$ at $|\alpha| \ge 1$) excludes $m \le 5\ \mathrm{meV}$ while restricting the surviving $10$--$38.6\ \mu\mathrm{m}$ window to $5.112 < m < 19.733\ \mathrm{meV}$.
+
+\end{document}

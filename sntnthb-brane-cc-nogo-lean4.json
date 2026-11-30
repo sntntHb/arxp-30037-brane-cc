@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30037",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Partial formal Lean 4.36.0 resolution and literature audit of Schmidhuber (hep-th/0104131v1, ARXP-30037). We machine-verify across 453 declarations (only propext, Classical.choice, Quot.sound; zero sorry/admit/axiom) the exact classical, 1-loop, and Kaluza-Klein mathematical obstructions and uniqueness theorems in the 2-derivative + 1-loop SUGRA EFT: (1) unique topological codimension n=2 (braneCoeff = 0 and casimirExponent = 8 iff n=2, versus 4/3 and 12 for n=1, and <0 and <= 20/3 for n>=3); (2) discrete warped divergence-zero obstruction on finite graphs and 6D rugby-ball flux-quantization rigidity (beta^2 = 1/25, kappa^2*Lambda6/(4*pi) = 1/200); (3) 4-step tau-hierarchy, Str M^2 = 0 necessity, and AdS no-go for uniform fermion splitting via strict Jensen convexity of Coleman-Weinberg f_4, contrasted with an explicit split-fermion dS witness (Str M^4 = -11/4); (4) KK tower catastrophe and repulsive-barrier positivity vs printed tachyonic sign; (5) Eot-Wash 2020 exclusion of the 0.5-5 meV regime and surviving 10-38.6 um window (5.11-19.73 meV). UV string-loop completion and experimental micron gravity probing remain genuinely open outside EFT formalization.",
+  "date": "2026-11-30",
+  "artifact_file": "artifacts/sntnthb-brane-cc-nogo-lean4/BraneCosmologicalConstant.lean",
+  "proof_file": "artifacts/sntnthb-brane-cc-nogo-lean4/PROOF.md",
+  "references": [
+    "https://arxiv.org/abs/hep-th/0104131",
+    "https://arxiv.org/abs/hep-th/0309166",
+    "https://arxiv.org/abs/hep-th/0310018",
+    "https://arxiv.org/abs/hep-th/0409280",
+    "https://arxiv.org/abs/hep-th/0501207",
+    "https://arxiv.org/abs/1406.0340",
+    "https://arxiv.org/abs/2002.11761",
+    "https://arxiv.org/abs/1806.08362"
+  ],
+  "payload": {
+    "title": "Formal Lean 4 No-Go and Uniqueness Theorems for Non-BPS Brane SUSY Breaking and the Cosmological Constant",
+    "resolution_status": "partial_formal_resolution_within_eft_and_literature_audit",
+    "acknowledges_dead_end": {
+      "submission_id": "ARXP-30037/jakeybakeypants-dead-end-n2-scale-check",
+      "pr_number": 421,
+      "assessment": "Confirmed that naive n=2 Casimir scaling Lambda_4 ~ M_s^8 / M_P^4 yields M_s ~ 2.341 TeV without solving the UV/radiative stabilization mechanism; our formalization isolates the rigorous no-go, codimension uniqueness, and EFT scope boundaries."
+    },
+    "scope_decomposition": {
+      "formally_proved_in_lean4": [
+        "Exact discrete 4D Ricci trace identity and topological codimension n=2 uniqueness (c_brane = 0 and Casimir exponent = 8 iff n = 2)",
+        "Finite warped graph divergence-zero integrability no-go and 6D rugby-ball flux-quantization vs brane-tension-shift breakdown ( Aghababaie-Burgess-Parameswaran-Quevedo 2003 overlap )",
+        "Four-step tau-hierarchy scaling (1, tau^(-1/2), tau^(-1), tau^(-3/2), tau^(-2)) and necessary cancellation Str M^2 = 0",
+        "Coleman-Weinberg Str M^4 * log(M^2) AdS no-go for uniform fermion splitting (both algebraic and strict finite Jensen convexity proofs) plus explicit split-fermion dS witness",
+        "Kaluza-Klein tower Str M^4 amplification catastrophe and discrete 1D Neumann Schrodinger repulsive barrier positivity (flagging printed tachyonic sign typo in Eq. (17)-(18) of hep-th/0104131)",
+        "Eot-Wash 2020 (arXiv:2002.11761) rational bounds: 5 meV excluded (lambda = 39.465 um > 38.6 um); surviving window lambda in [10, 38.6] um corresponds to m in [5.112, 19.733] meV"
+      ],
+      "open_outside_classical_1loop_eft": [
+        "Non-perturbative UV string-loop stabilization and absence of UV tadpoles/moduli runaway in a full non-BPS string vacuum",
+        "Experimental determination of Yukawa-type fifth-force deviations in the surviving 10-38.6 um window"
+      ]
+    },
+    "prior_literature_audit": {
+      "SLED_6D_and_flux_quantization": "Aghababaie, Burgess, Parameswaran, Quevedo (hep-th/0309166); Vinet, Cline (hep-th/0409280); Burgess, van Nierop (1108.0345); Niedermann, Schneider (1406.0340): classical 2-derivative SLED flatness cannot bypass Weinberg no-go once conical defect / brane-tension variations are tracked consistently under flux quantization.",
+      "de_Sitter_swampland_and_string_loops": "Obied, Ooguri, Spodyneiko, Vafa (1806.08362); Dine, Seiberg instability and 2-derivative SUGRA obstructions.",
+      "experimental_gravity_bounds": "Lee et al., Eot-Wash Group, Phys. Rev. Lett. 124, 101101 (2020, arXiv:2002.11761): excludes |alpha| >= 1 Yukawa deviations above lambda = 38.6 um (m < 5.11 meV at hbar*c = 197.3269804 MeV*fm)."
+    },
+    "lean4_formal_verification": {
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "file": "submissions/solutions/ARXP-30037/artifacts/sntnthb-brane-cc-nogo-lean4/BraneCosmologicalConstant.lean",
+      "imports": "none (pure Lean 4 core)",
+      "sorry_admit_axiom_native_decide_count": 0,
+      "declarations_audited": 453,
+      "allowed_axioms_only": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "BraneCC.braneCoeff_eq_zero_iff",
+        "BraneCC.FiniteWarpedGraph.discrete_divergence_zero",
+        "BraneCC.rugby_ball_flat_forces_quantized_beta_sq",
+        "BraneCC.rugby_ball_tension_shift_destroys_flatness",
+        "BraneCC.str_m2_zero_necessary",
+        "BraneCC.strict_convex_cw_uniform_fermion_ads_nogo",
+        "BraneCC.explicit_split_fermion_dS_witness",
+        "BraneCC.dimension_two_unique_classical_and_casimir",
+        "BraneCC.schmidhuber_printed_sign_tachyonic",
+        "BraneCC.repulsive_barrier_positive_definite_and_upper_bound",
+        "BraneCC.schmidhuber_5meV_excluded_by_eotwash2020",
+        "BraneCC.surviving_10um_window_bounds"
+      ]
+    },
+    "executable_verification": {
+      "script": "submissions/solutions/ARXP-30037/artifacts/sntnthb-brane-cc-nogo-lean4/verify_arxp_30037.py",
+      "all_checks_passed": true,
+      "metrics": {
+        "unique_codimension_n": 2,
+        "rugby_ball_exact_flat_beta": "1/5",
+        "rugby_ball_exact_invariant_lhs": "1/200",
+        "exact_vs_asymp_subleading_rel_err": 0.0,
+        "uniform_fermion_256_strM4_over_mF4": 44.103448275862135,
+        "uniform_fermion_256_rho_net_eV4": -1.8663654591746107e-10,
+        "split_fermion_witness_strM4": "-11/4",
+        "calibrated_split_256_m_base_meV": 0.40075043162691865,
+        "calibrated_split_256_rho_net_eV4": 2.5628906250000016e-11,
+        "rho_obs_eV4": 2.5628906249999993e-11,
+        "m_ew2020_lower_meV": 5.112097937823834,
+        "m_10um_upper_meV": 19.73269804
+      }
+    }
+  }
+}

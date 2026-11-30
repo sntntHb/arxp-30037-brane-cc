@@ -1,0 +1,251 @@
+{
+  "problem_id": "ARXP-30037",
+  "source": "arXiv:hep-th/0104131v1",
+  "criterion_1_codimension_and_warped_backreaction": {
+    "passed": true,
+    "codimensions_scanned": 20,
+    "unique_codimension": 2,
+    "warped_graphs_verified": 4,
+    "graph_traces": [
+      {
+        "graph": "chain_5",
+        "vertices": 5,
+        "total_divergence": "0"
+      },
+      {
+        "graph": "cycle_4",
+        "vertices": 4,
+        "total_divergence": "0"
+      },
+      {
+        "graph": "star_5",
+        "vertices": 5,
+        "total_divergence": "0"
+      },
+      {
+        "graph": "complete_4",
+        "vertices": 4,
+        "total_divergence": "0"
+      }
+    ],
+    "rugby_ball_tension_traces": [
+      {
+        "beta_ratio": 0.87,
+        "beta": 0.17400000000000002,
+        "lambda4": 0.01490738605316918
+      },
+      {
+        "beta_ratio": 0.9,
+        "beta": 0.18000000000000002,
+        "lambda4": 0.010434353847766975
+      },
+      {
+        "beta_ratio": 0.95,
+        "beta": 0.19,
+        "lambda4": 0.005033625342098555
+      },
+      {
+        "beta_ratio": 0.99,
+        "beta": 0.198,
+        "lambda4": 0.0010002105727472538
+      },
+      {
+        "beta_ratio": 1.0,
+        "beta": 0.2,
+        "lambda4": 1.1102230246251566e-17
+      },
+      {
+        "beta_ratio": 1.01,
+        "beta": 0.202,
+        "lambda4": -0.0010001905109227828
+      },
+      {
+        "beta_ratio": 1.1,
+        "beta": 0.22000000000000003,
+        "lambda4": -0.010134584403195103
+      },
+      {
+        "beta_ratio": 1.5,
+        "beta": 0.30000000000000004,
+        "lambda4": -0.057491495713052954
+      }
+    ]
+  },
+  "criterion_2_one_loop_supertrace_and_cw_ads_nogo": {
+    "passed": true,
+    "uniform_fermion_ads_traces": 12,
+    "uniform_traces": [
+      {
+        "n_half_dof": 4,
+        "frac_low": 0.25,
+        "strM4_over_mF4": 10.125,
+        "rho_net_eV4": -4.26304637103497e-11
+      },
+      {
+        "n_half_dof": 4,
+        "frac_low": 0.6,
+        "strM4_over_mF4": 7.920000000000002,
+        "rho_net_eV4": -3.3377948238809276e-11
+      },
+      {
+        "n_half_dof": 8,
+        "frac_low": 0.25,
+        "strM4_over_mF4": 9.708333333333336,
+        "rho_net_eV4": -4.1033135922243084e-11
+      },
+      {
+        "n_half_dof": 8,
+        "frac_low": 0.6,
+        "strM4_over_mF4": 5.89333333333333,
+        "rho_net_eV4": -2.493820715675813e-11
+      },
+      {
+        "n_half_dof": 16,
+        "frac_low": 0.25,
+        "strM4_over_mF4": 13.446428571428571,
+        "rho_net_eV4": -5.6896755420970877e-11
+      },
+      {
+        "n_half_dof": 16,
+        "frac_low": 0.6,
+        "strM4_over_mF4": 6.411428571428572,
+        "rho_net_eV4": -2.7156513236705936e-11
+      },
+      {
+        "n_half_dof": 32,
+        "frac_low": 0.25,
+        "strM4_over_mF4": 22.14166666666667,
+        "rho_net_eV4": -9.372510626352558e-11
+      },
+      {
+        "n_half_dof": 32,
+        "frac_low": 0.6,
+        "strM4_over_mF4": 8.666666666666664,
+        "rho_net_eV4": -3.670794288603116e-11
+      },
+      {
+        "n_half_dof": 64,
+        "frac_low": 0.25,
+        "strM4_over_mF4": 40.004032258064505,
+        "rho_net_eV4": -1.6935931395112177e-10
+      },
+      {
+        "n_half_dof": 64,
+        "frac_low": 0.6,
+        "strM4_over_mF4": 13.649032258064546,
+        "rho_net_eV4": -5.779421536005665e-11
+      },
+      {
+        "n_half_dof": 128,
+        "frac_low": 0.25,
+        "strM4_over_mF4": 75.93849206349209,
+        "rho_net_eV4": -3.2150720559445057e-10
+      },
+      {
+        "n_half_dof": 128,
+        "frac_low": 0.6,
+        "strM4_over_mF4": 23.823492063492058,
+        "rho_net_eV4": -1.008489960413814e-10
+      }
+    ],
+    "split_fermion_witness_strM4": "-11/4",
+    "calibrated_split_256_rho_net_eV4": 2.5628906250000016e-11
+  },
+  "criterion_3_kk_catastrophe_and_schrodinger_sign": {
+    "passed": true,
+    "kk_dimensions_checked": 6,
+    "schrodinger_widths_checked": 4,
+    "kk_traces": [
+      {
+        "n": 1,
+        "kk_mode_exponent_log10": 15
+      },
+      {
+        "n": 2,
+        "kk_mode_exponent_log10": 30
+      },
+      {
+        "n": 3,
+        "kk_mode_exponent_log10": 45
+      },
+      {
+        "n": 4,
+        "kk_mode_exponent_log10": 60
+      },
+      {
+        "n": 5,
+        "kk_mode_exponent_log10": 75
+      },
+      {
+        "n": 6,
+        "kk_mode_exponent_log10": 90
+      }
+    ],
+    "schrodinger_traces": [
+      {
+        "eps_over_L": 0.1,
+        "repulsive_m0_sq": 0.09932823275624975,
+        "repulsive_upper_bound": 0.1,
+        "printed_plusV_tachyonic_m0_sq": -0.12633196744746739
+      },
+      {
+        "eps_over_L": 0.01,
+        "repulsive_m0_sq": 0.009991837780361546,
+        "repulsive_upper_bound": 0.01,
+        "printed_plusV_tachyonic_m0_sq": -0.010212765483908962
+      },
+      {
+        "eps_over_L": 0.001,
+        "repulsive_m0_sq": 0.0009999168387775663,
+        "repulsive_upper_bound": 0.001,
+        "printed_plusV_tachyonic_m0_sq": -0.0010020876813696944
+      },
+      {
+        "eps_over_L": 0.0001,
+        "repulsive_m0_sq": 9.999916683887777e-05,
+        "repulsive_upper_bound": 0.0001,
+        "printed_plusV_tachyonic_m0_sq": -0.00010002083767313526
+      }
+    ]
+  },
+  "criterion_4_eotwash_and_dead_end_honesty": {
+    "passed": true,
+    "dead_end_pr421_naive_Ms_TeV": 2.340672980149085,
+    "eotwash2020_excluded_mass_below_meV": 5.112097937823834,
+    "surviving_10um_mass_upper_meV": 19.73269804,
+    "mass_probes": [
+      {
+        "m_meV": 0.5,
+        "compton_um": 394.6539608,
+        "excluded_by_ew2020_alpha1": true
+      },
+      {
+        "m_meV": 1.0,
+        "compton_um": 197.3269804,
+        "excluded_by_ew2020_alpha1": true
+      },
+      {
+        "m_meV": 2.5,
+        "compton_um": 78.93079216,
+        "excluded_by_ew2020_alpha1": true
+      },
+      {
+        "m_meV": 5.0,
+        "compton_um": 39.46539608,
+        "excluded_by_ew2020_alpha1": true
+      },
+      {
+        "m_meV": 10.0,
+        "compton_um": 19.73269804,
+        "excluded_by_ew2020_alpha1": false
+      },
+      {
+        "m_meV": 19.7,
+        "compton_um": 10.016597989847716,
+        "excluded_by_ew2020_alpha1": false
+      }
+    ],
+    "open_boundary_explicitly_marked": true
+  },
+  "all_criteria_passed": true
+}
