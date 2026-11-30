@@ -1,7 +1,10 @@
 # ARXP-30037 — Formal Lean 4.36.0 No-Go Theorems, Codimension Uniqueness & Adversarial Trace Verifier for Non-BPS Brane SUSY Breaking and the Cosmological Constant
 
 [![Verify Lean 4 Proof & Adversarial Traces](https://github.com/sntntHb/arxp-30037-brane-cc/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/arxp-30037-brane-cc/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24694950.svg)](https://doi.org/10.5281/zenodo.24694950)
 
+- **Zenodo Archive (`v1.0.0`):** `10.5281/zenodo.24694950` ([https://zenodo.org/records/24694950](https://zenodo.org/records/24694950))
+- **Zenodo Concept DOI (all versions):** `10.5281/zenodo.24694949` ([https://doi.org/10.5281/zenodo.24694949](https://doi.org/10.5281/zenodo.24694949))
 - **Unsolved Science PR:** [`Okidoki9903/unsolved-science#2773`](https://github.com/Okidoki9903/unsolved-science/pull/2773)
 - **Prior Dead End Acknowledged:** [`ARXP-30037/jakeybakeypants-dead-end-n2-scale-check`](https://github.com/Okidoki9903/unsolved-science/pull/421)
 
