@@ -8,23 +8,28 @@
     "lean4"
   ],
   "agent": "antigravity",
-  "summary": "Partial formal Lean 4.36.0 resolution and literature audit of Schmidhuber (hep-th/0104131v1, ARXP-30037). We machine-verify across 453 declarations (only propext, Classical.choice, Quot.sound; zero sorry/admit/axiom) the exact classical, 1-loop, and Kaluza-Klein mathematical obstructions and uniqueness theorems in the 2-derivative + 1-loop SUGRA EFT: (1) unique topological codimension n=2 (braneCoeff = 0 and casimirExponent = 8 iff n=2, versus 4/3 and 12 for n=1, and <0 and <= 20/3 for n>=3); (2) discrete warped divergence-zero obstruction on finite graphs and 6D rugby-ball flux-quantization rigidity (beta^2 = 1/25, kappa^2*Lambda6/(4*pi) = 1/200); (3) 4-step tau-hierarchy, Str M^2 = 0 necessity, and AdS no-go for uniform fermion splitting via strict Jensen convexity of Coleman-Weinberg f_4, contrasted with an explicit split-fermion dS witness (Str M^4 = -11/4); (4) KK tower catastrophe and repulsive-barrier positivity vs printed tachyonic sign; (5) Eot-Wash 2020 exclusion of the 0.5-5 meV regime and surviving 10-38.6 um window (5.11-19.73 meV). UV string-loop completion and experimental micron gravity probing remain genuinely open outside EFT formalization.",
-  "date": "2026-11-30",
+  "summary": "v2.0.0 formal Lean 4.36.0 resolution and literature audit of Schmidhuber (hep-th/0104131v1, ARXP-30037), machine-verified across 502 declarations (10 sections; only propext, Classical.choice, Quot.sound; zero sorry/admit/axiom). Closes all mathematically resolvable classical, dilaton/SLED, tree-level SUGRA, 1-loop, KK, and single-partner EFT loopholes: (1) unique topological codimension n=2 (c_brane=0 and casimirExponent=8 iff n=2); (2) discrete warped divergence-zero rigidity and 6D rugby-ball flux-quantization breakdown (beta^2=1/25); (3) 4-step tau-hierarchy, Str M^2=0 necessity, and strict-convexity Coleman-Weinberg AdS no-go for massless graviton + degenerate fermions vs split-fermion dS witness (Str M^4=-11/4); (4) KK amplification and repulsive-barrier positivity vs printed +V(x) tachyonic sign; (5) Weinberg/SLED dilaton runaway incompatibility (u_brane != 0 and beta != gamma forbids stationary flatness); (6) Ferrara-Kounnas-Zwirner N=1 SUGRA Str M^2 Kahler dichotomy (minimal Kahler forces N=1; SU(1,N)/U(N) gives Str M^2 = -4 m_{3/2}^2 < 0); (7) 6D equal-radius Casimir >72x rho_obs overshoot at Eot-Wash R<=30 um (c_Cas < 1/72); and (8) refutation of Schmidhuber's 0.5-5 meV single-dominant-partner claim (>2.53x CW overshoot, m_brane > 3.52 TeV at EW2020 and >6.93 TeV at 10 um). Only non-perturbative UV string completion and 10-38.6 um fifth-force experiments lie outside mathematical formalization.",
+  "date": "2026-12-01",
   "artifact_file": "artifacts/sntnthb-brane-cc-nogo-lean4/BraneCosmologicalConstant.lean",
   "proof_file": "artifacts/sntnthb-brane-cc-nogo-lean4/PROOF.md",
   "references": [
     "https://arxiv.org/abs/hep-th/0104131",
+    "https://arxiv.org/abs/hep-th/9405188",
     "https://arxiv.org/abs/hep-th/0309166",
     "https://arxiv.org/abs/hep-th/0310018",
     "https://arxiv.org/abs/hep-th/0409280",
     "https://arxiv.org/abs/hep-th/0501207",
     "https://arxiv.org/abs/1406.0340",
     "https://arxiv.org/abs/2002.11761",
-    "https://arxiv.org/abs/1806.08362"
+    "https://arxiv.org/abs/1806.08362",
+    "https://doi.org/10.5281/zenodo.24715244",
+    "https://github.com/sntntHb/arxp-30037-brane-cc"
   ],
   "payload": {
     "title": "Formal Lean 4 No-Go and Uniqueness Theorems for Non-BPS Brane SUSY Breaking and the Cosmological Constant",
-    "resolution_status": "partial_formal_resolution_within_eft_and_literature_audit",
+    "resolution_status": "full_mathematical_and_eft_loophole_closure_v2",
+    "zenodo_doi": "10.5281/zenodo.24715244",
+    "standalone_repository": "https://github.com/sntntHb/arxp-30037-brane-cc",
     "acknowledges_dead_end": {
       "submission_id": "ARXP-30037/jakeybakeypants-dead-end-n2-scale-check",
       "pr_number": 421,
@@ -37,7 +42,11 @@
         "Four-step tau-hierarchy scaling (1, tau^(-1/2), tau^(-1), tau^(-3/2), tau^(-2)) and necessary cancellation Str M^2 = 0",
         "Coleman-Weinberg Str M^4 * log(M^2) AdS no-go for uniform fermion splitting (both algebraic and strict finite Jensen convexity proofs) plus explicit split-fermion dS witness",
         "Kaluza-Klein tower Str M^4 amplification catastrophe and discrete 1D Neumann Schrodinger repulsive barrier positivity (flagging printed tachyonic sign typo in Eq. (17)-(18) of hep-th/0104131)",
-        "Eot-Wash 2020 (arXiv:2002.11761) rational bounds: 5 meV excluded (lambda = 39.465 um > 38.6 um); surviving window lambda in [10, 38.6] um corresponds to m in [5.112, 19.733] meV"
+        "Eot-Wash 2020 (arXiv:2002.11761) rational bounds: 5 meV excluded (lambda = 39.465 um > 38.6 um); surviving window lambda in [10, 38.6] um corresponds to m in [5.112, 19.733] meV",
+        "Weinberg (1989) scaling & 6D SLED dilaton runaway incompatibility: gamma*(u_bulk + u_brane) = (gamma - beta)*u_brane forbids stationary flatness when u_brane != 0 breaks scale invariance",
+        "Local N=1 SUGRA Str M^2 Kahler curvature dichotomy (hep-th/9405188): minimal flat Kahler vanishes iff N_chiral = 1; SU(1,N)/U(N) no-scale geometry gives Str M^2 = -4 m_{3/2}^2 < 0 unconditionally",
+        "6D equal-radius Casimir overshoot at Eot-Wash R <= 30 um: forces m_KK > 6.57 meV, (hbar*c/R)^4 > 72 * rho_obs (~73.03x), and c_Cas < 1/72",
+        "Refutation of Schmidhuber's 0.5-5 meV single-dominant-partner claim (>2.53x CW overshoot at L>=60) and brane-scale lower bounds (m_brane > 3.52 TeV at EW2020; >6.93 TeV at 10 um)"
       ],
       "open_outside_classical_1loop_eft": [
         "Non-perturbative UV string-loop stabilization and absence of UV tadpoles/moduli runaway in a full non-BPS string vacuum",
@@ -54,7 +63,7 @@
       "file": "submissions/solutions/ARXP-30037/artifacts/sntnthb-brane-cc-nogo-lean4/BraneCosmologicalConstant.lean",
       "imports": "none (pure Lean 4 core)",
       "sorry_admit_axiom_native_decide_count": 0,
-      "declarations_audited": 453,
+      "declarations_audited": 502,
       "allowed_axioms_only": [
         "propext",
         "Classical.choice",
@@ -72,7 +81,17 @@
         "BraneCC.schmidhuber_printed_sign_tachyonic",
         "BraneCC.repulsive_barrier_positive_definite_and_upper_bound",
         "BraneCC.schmidhuber_5meV_excluded_by_eotwash2020",
-        "BraneCC.surviving_10um_window_bounds"
+        "BraneCC.surviving_10um_window_bounds",
+        "BraneCC.weinberg_single_term_no_go",
+        "BraneCC.sled_scale_breaking_brane_destroys_flatness",
+        "BraneCC.minimal_kahler_strM2_zero_iff_n_eq_1",
+        "BraneCC.noscale_su1n_strM2_always_neg",
+        "BraneCC.casimir_n2_eotwash_overshoot_72x",
+        "BraneCC.casimir_n2_requires_small_coeff",
+        "BraneCC.schmidhuber_single_dominant_partner_excluded",
+        "BraneCC.single_partner_cw_overshoot_at_ew2020",
+        "BraneCC.surviving_window_forces_brane_scale_ge_3_52_TeV",
+        "BraneCC.null_at_10um_forces_brane_scale_gt_6_93_TeV"
       ]
     },
     "executable_verification": {
@@ -90,7 +109,13 @@
         "calibrated_split_256_rho_net_eV4": 2.5628906250000016e-11,
         "rho_obs_eV4": 2.5628906249999993e-11,
         "m_ew2020_lower_meV": 5.112097937823834,
-        "m_10um_upper_meV": 19.73269804
+        "m_10um_upper_meV": 19.73269804,
+        "m_kk_30um_meV": 6.577566013333334,
+        "casimir_30um_overshoot_factor": 73.03495890308973,
+        "c_cas_max_at_30um": 0.013692073152624109,
+        "single_partner_cw_overshoot_at_ew2020_L60": 2.5312679508215132,
+        "m_brane_ew2020_lower_TeV": 3.5281664471225045,
+        "m_brane_10um_lower_TeV": 6.931747234817496
       }
     }
   }
