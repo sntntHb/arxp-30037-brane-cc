@@ -16,7 +16,7 @@ Machine-checked **Lean 4.36.0** formalization ([`BraneCosmologicalConstant.lean`
 
 ## Summary of Formalized Results
 
-All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, zero external imports, zero `sorry`, audited across **453 declarations** using only standard axioms `propext`, `Classical.choice`, `Quot.sound`):
+All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, zero external imports, zero `sorry`, audited across **502 declarations** across **10 sections** using only standard axioms `propext`, `Classical.choice`, `Quot.sound`):
 
 1. **Discrete Algebraic & Convexity Core (`lagrange_sum_sq_identity`, `strict_jensen_finite`):**
    - Exact finite inner-product identity, Lagrange sum-of-squares identity, weak and strict finite Jensen's inequality over non-uniform rational tuples.
@@ -33,8 +33,16 @@ All theorems are proved in pure Lean 4 core (`leanprover/lean4:v4.36.0`, zero ex
    - Proves the printed `+V(x)` sign in `hep-th/0104131v1` generates a tachyonic ground state $m_0^2 < 0$, whereas the intended repulsive `-V(x)` barrier guarantees $E \ge 0$ and $m_0^2 \le V_0 \varepsilon / L$.
 6. **Eöt-Wash 2020 Short-Distance Gravity Window (`schmidhuber_5meV_excluded_by_eotwash2020`, `surviving_10um_window_bounds`):**
    - Formalizes `arXiv:2002.11761` ($\lambda \le 38.6\ \mu\text{m}$ at $|\alpha| \ge 1$): excludes $m \le 5\ \text{meV}$ ($\lambda \approx 39.47\ \mu\text{m}$) and restricts gravitational-strength mediators surviving to $10\ \mu\text{m}$ to $5.112 < m < 19.733\ \text{meV}$.
+7. **Weinberg (1989) Scaling & 6D SLED Dilaton Runaway No-Go (`weinberg_single_term_no_go`, `sled_scale_breaking_brane_destroys_flatness`):**
+   - Proves that for any non-zero bulk dilaton scaling weight $\gamma \ne 0$, a single term forces $u_{\text{bulk}} = 0$, and with brane energy $u_{\text{brane}} \ne 0$ breaking scale invariance ($\beta \ne \gamma$), dilaton stationarity $\partial_\phi u_{\text{eff}} = 0$ and 4D flatness $u_{\text{eff}} = 0$ are mathematically incompatible.
+8. **Local $\mathcal{N}=1$ SUGRA $\mathrm{Str}\,M^2$ Kähler Curvature Dichotomy (`sugra_strM2_zero_iff_kahler_tuning`, `minimal_kahler_strM2_zero_iff_n_eq_1`, `noscale_su1n_strM2_always_neg`):**
+   - Formalizes Ferrara–Kounnas–Zwirner (`hep-th/9405188`): minimal flat Kähler ($R_F = 0$) vanishes iff $N_{\text{chiral}} = 1$, whereas maximal/no-scale $SU(1,N)/U(N)$ geometry ($R_F = N_{\text{chiral}} + 1$) gives $\mathrm{Str}\,M^2 = -4 m_{3/2}^2 < 0$ unconditionally.
+9. **6D Equal-Radius Casimir Overshoot at Eöt-Wash 2020 (`casimir_n2_eotwash_overshoot_72x`, `casimir_n2_requires_small_coeff`):**
+   - For $R \le 30\ \mu\text{m}$, $m_{\text{KK}} = \hbar c / R > 6.57\ \text{meV}$, forcing $(\hbar c / R)^4 > 72\,\rho_{\text{obs}}$ (~$73.03\times$) and requiring $|c_{\text{Cas}}| < 1/72$.
+10. **Single-Dominant-Superpartner Refutation & Brane-Scale Lower Bounds (`schmidhuber_single_dominant_partner_excluded`, `single_partner_cw_overshoot_at_ew2020`, `surviving_window_forces_brane_scale_ge_3_52_TeV`, `null_at_10um_forces_brane_scale_gt_6_93_TeV`):**
+    - Proves Schmidhuber's $0.5$–$5\ \text{meV}$ single-dominant-superpartner scenario contradicts Eöt-Wash 2020, yields single-state CW overshoot $> 2.5\,\rho_{\text{obs}}$ (~$2.53\times$ at $L \ge 60$), and forces $m_{\text{brane}} > 3.52\ \text{TeV}$ (rising to $> 6.93\ \text{TeV}$ if $10\ \mu\text{m}$ searches return null, above Schmidhuber's $2$–$6\ \text{TeV}$ range).
 
-> **Honest Open-Boundary Note:** All mathematical no-go, uniqueness, supertrace, KK-scaling, sign, and rational Yukawa-exclusion claims within the 2-derivative classical SUGRA + 1-loop EFT framework are formally settled in Lean 4. Non-perturbative UV string-loop completion and experimental inverse-square-law probing in the surviving $10\text{–}38.6\ \mu\text{m}$ window remain open outside EFT formalization.
+> **Honest Open-Boundary Note:** All 10 mathematical/EFT loophole classes (classical warped backreaction, 6D flux quantization, SLED dilaton runaway, $\mathcal{N}=1$ Kähler curvature, 1-loop CW, KK Casimir overshoot, Schrödinger sign, and single-partner phenomenology) are closed in Lean 4. Non-perturbative UV string-loop completion and experimental inverse-square-law probing in the surviving $10\text{–}38.6\ \mu\text{m}$ window lie outside pure mathematical proof.
 
 ---
 

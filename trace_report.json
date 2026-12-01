@@ -247,5 +247,33 @@
     ],
     "open_boundary_explicitly_marked": true
   },
+  "criterion_5_weinberg_sugra_and_casimir_closure": {
+    "passed": true,
+    "sled_runaway_traces": 3,
+    "sugra_chiral_sweeps": 10,
+    "casimir_radii_checked": [
+      {
+        "R_um": 30,
+        "m_kk_meV": 6.577566013333334,
+        "overshoot_over_rho_obs": 73.03495890308973,
+        "c_cas_upper_bound": 0.013692073152624109
+      },
+      {
+        "R_um": 20,
+        "m_kk_meV": 9.86634902,
+        "overshoot_over_rho_obs": 369.7394794468917,
+        "c_cas_upper_bound": 0.0027046070424936513
+      },
+      {
+        "R_um": 10,
+        "m_kk_meV": 19.73269804,
+        "overshoot_over_rho_obs": 5915.8316711502675,
+        "c_cas_upper_bound": 0.0001690379401558532
+      }
+    ],
+    "single_partner_cw_overshoot_ew2020_L60": 2.5312679508215132,
+    "m_brane_ew2020_lower_TeV": 3.5281664471225045,
+    "m_brane_10um_lower_TeV": 6.931747234817496
+  },
   "all_criteria_passed": true
 }

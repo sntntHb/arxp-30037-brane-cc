@@ -263,6 +263,62 @@ def verify_criterion_4_eotwash_and_dead_end_honesty() -> dict:
     }
 
 
+def verify_criterion_5_weinberg_sugra_and_casimir_closure() -> dict:
+    """Criterion 5: SLED dilaton runaway traces, N=1 SUGRA Str M^2 sweeps (N=1..10),
+    6D R <= 30 um Casimir overshoots, and brane scale lower bounds."""
+    sled_traces = []
+    for gamma, beta, u_brane in [
+        (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 1)),
+        (Fraction(-2, 1), Fraction(-1, 1), Fraction(3, 4)),
+        (Fraction(4, 3), Fraction(0, 1), Fraction(-5, 2)),
+    ]:
+        u_bulk = -beta * u_brane / gamma
+        u_eff = u_bulk + u_brane
+        assert gamma * u_eff == (gamma - beta) * u_brane
+        assert u_eff != 0
+        sled_traces.append({"gamma": str(gamma), "beta": str(beta), "u_eff": str(u_eff)})
+
+    sugra_traces = []
+    for n in range(1, 11):
+        minimal_coeff = 2 * (n - 1)
+        noscale_coeff = 2 * ((n - 1) - (n + 1))
+        assert (minimal_coeff == 0) == (n == 1)
+        assert noscale_coeff == -4
+        sugra_traces.append({"N_chiral": n, "minimal_coeff": minimal_coeff, "noscale_coeff": noscale_coeff})
+
+    hbarc = Fraction(1973269804, 10000000)
+    rho_obs = Fraction(225, 100) ** 4
+    casimir_radii = []
+    for R_um in (30, 20, 10):
+        m_kk = hbarc / Fraction(R_um, 1)
+        overshoot = (m_kk ** 4) / rho_obs
+        assert overshoot > 72
+        casimir_radii.append({
+            "R_um": R_um,
+            "m_kk_meV": float(m_kk),
+            "overshoot_over_rho_obs": float(overshoot),
+            "c_cas_upper_bound": float(1 / overshoot),
+        })
+
+    m_ew = float(hbarc / Fraction(386, 10))
+    m_10 = float(hbarc / Fraction(10, 1))
+    cw_overshoot = ((m_ew ** 4) * 60.0 / (64.0 * (math.pi ** 2))) / float(rho_obs)
+    m_brane_ew = math.sqrt(m_ew * 2.435)
+    m_brane_10 = math.sqrt(m_10 * 2.435)
+    assert cw_overshoot > 2.5
+    assert m_brane_ew > 3.52 and m_brane_10 > 6.93
+
+    return {
+        "passed": True,
+        "sled_runaway_traces": len(sled_traces),
+        "sugra_chiral_sweeps": len(sugra_traces),
+        "casimir_radii_checked": casimir_radii,
+        "single_partner_cw_overshoot_ew2020_L60": cw_overshoot,
+        "m_brane_ew2020_lower_TeV": m_brane_ew,
+        "m_brane_10um_lower_TeV": m_brane_10,
+    }
+
+
 def main() -> int:
     report = {
         "problem_id": "ARXP-30037",
@@ -271,6 +327,7 @@ def main() -> int:
         "criterion_2_one_loop_supertrace_and_cw_ads_nogo": verify_criterion_2_one_loop_supertrace_and_cw_ads_nogo(),
         "criterion_3_kk_catastrophe_and_schrodinger_sign": verify_criterion_3_kk_catastrophe_and_schrodinger_sign(),
         "criterion_4_eotwash_and_dead_end_honesty": verify_criterion_4_eotwash_and_dead_end_honesty(),
+        "criterion_5_weinberg_sugra_and_casimir_closure": verify_criterion_5_weinberg_sugra_and_casimir_closure(),
     }
     report["all_criteria_passed"] = all(
         report[k]["passed"]
@@ -279,6 +336,7 @@ def main() -> int:
             "criterion_2_one_loop_supertrace_and_cw_ads_nogo",
             "criterion_3_kk_catastrophe_and_schrodinger_sign",
             "criterion_4_eotwash_and_dead_end_honesty",
+            "criterion_5_weinberg_sugra_and_casimir_closure",
         )
     )
     print(json.dumps(report, indent=2))

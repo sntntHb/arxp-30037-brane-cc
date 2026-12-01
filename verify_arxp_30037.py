@@ -321,6 +321,62 @@ def check_eotwash_bounds() -> dict:
     }
 
 
+def check_weinberg_sled_sugra_and_casimir_closure() -> dict:
+    """Verify Sections 7-10: Weinberg/SLED dilaton runaway, N=1 SUGRA Str M^2 dichotomy,
+    6D equal-radius Casimir overshoot at R <= 30 um, CW single-partner overshoot, and brane scales."""
+    # Sec. 7: Exact SLED dilaton stationarity identity gamma*(u_bulk + u_brane) = (gamma - beta)*u_brane
+    for gamma, beta, u_brane in [
+        (Fraction(-1, 1), Fraction(0, 1), Fraction(1, 3)),
+        (Fraction(2, 1), Fraction(-1, 2), Fraction(5, 7)),
+        (Fraction(-3, 2), Fraction(1, 4), Fraction(-2, 5)),
+    ]:
+        u_bulk = -beta * u_brane / gamma
+        assert gamma * u_bulk + beta * u_brane == 0
+        u_eff = u_bulk + u_brane
+        assert gamma * u_eff == (gamma - beta) * u_brane
+        assert u_eff != 0  # non-zero beta != gamma and u_brane != 0 forbids flatness
+
+    # Sec. 8: Local N=1 SUGRA Str M^2 = 2 m_{3/2}^2 ((N - 1) - R_F)
+    m32_sq = Fraction(9, 4)
+    min_zeros = [n for n in range(1, 11) if 2 * m32_sq * ((n - 1) - 0) == 0]
+    assert min_zeros == [1]
+    for n in range(1, 11):
+        rF_noscale = Fraction(n + 1)
+        assert 2 * m32_sq * ((n - 1) - rF_noscale) == -4 * m32_sq
+
+    # Sec. 9: 6D equal-radius Eot-Wash R <= 30 um => m_KK = hbarC / R > 6.57 meV => >72x rho_obs
+    hbarc = Fraction(1973269804, 10000000)
+    rho_obs_exact = Fraction(225, 100) ** 4
+    m_kk_30 = hbarc / Fraction(30, 1)
+    assert m_kk_30 > Fraction(657, 100)
+    casimir_overshoot_30 = (m_kk_30 ** 4) / rho_obs_exact
+    assert casimir_overshoot_30 > 72
+    c_cas_max = rho_obs_exact / (m_kk_30 ** 4)
+    assert c_cas_max < Fraction(1, 72)
+
+    # Sec. 10: Single-partner CW overshoot & brane scale lower bounds (m_Pl = 2.435 TeV^2 / meV)
+    m_ew = float(hbarc / Fraction(386, 10))
+    m_10 = float(hbarc / Fraction(10, 1))
+    cw_ratio_ew = ((m_ew ** 4) * 60.0 / (64.0 * (math.pi ** 2))) / float(rho_obs_exact)
+    assert cw_ratio_ew > 2.5
+    mPl_conv = 2.435
+    m_brane_ew_TeV = math.sqrt(m_ew * mPl_conv)
+    m_brane_10_TeV = math.sqrt(m_10 * mPl_conv)
+    assert m_brane_ew_TeV > 3.52
+    assert m_brane_10_TeV > 6.93
+    return {
+        "passed": True,
+        "minimal_kahler_zero_n": min_zeros[0],
+        "noscale_su1n_strM2_over_m32Sq": -4,
+        "m_kk_30um_meV": float(m_kk_30),
+        "casimir_30um_overshoot_factor": float(casimir_overshoot_30),
+        "c_cas_max_at_30um": float(c_cas_max),
+        "single_partner_cw_overshoot_at_ew2020_L60": cw_ratio_ew,
+        "m_brane_ew2020_lower_TeV": m_brane_ew_TeV,
+        "m_brane_10um_lower_TeV": m_brane_10_TeV,
+    }
+
+
 def main() -> int:
     report = {
         "problem_id": "ARXP-30037",
@@ -330,6 +386,7 @@ def main() -> int:
         "one_loop_supertrace_and_ads_nogo": check_one_loop_supertrace_and_ads_nogo(),
         "kk_tower_and_schrodinger": check_kk_tower_and_schrodinger(),
         "eotwash_bounds": check_eotwash_bounds(),
+        "weinberg_sled_sugra_and_casimir_closure": check_weinberg_sled_sugra_and_casimir_closure(),
     }
     report["all_checks_passed"] = all(
         report[k]["passed"]
@@ -339,6 +396,7 @@ def main() -> int:
             "one_loop_supertrace_and_ads_nogo",
             "kk_tower_and_schrodinger",
             "eotwash_bounds",
+            "weinberg_sled_sugra_and_casimir_closure",
         )
     )
     print(json.dumps(report, indent=2))

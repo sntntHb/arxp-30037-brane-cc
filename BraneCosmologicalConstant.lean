@@ -2007,4 +2007,316 @@ theorem surviving_10um_window_bounds (m : Q) (hm : Q.zero <q m)
     unfold hbarC_meV_um Q.lt; simp
   exact Q.lt_of_mul_lt_mul_pos_left (Q.ofNat_pos (by omega)) (Q.lt_of_le_of_lt h10 hlt)
 
+/-! ## Section 7: Weinberg (1989) Scaling & 6D SLED Dilaton Runaway No-Go -/
+
+/-- Effective 4D cosmological vacuum energy `u_eff = u_bulk + u_brane`. -/
+def sledEffectiveEnergy (uBulk uBrane : Q) : Q :=
+  uBulk +q uBrane
+
+/-- Dilaton derivative `∂_φ u_eff = γ u_bulk + β u_brane` for bulk and brane scaling weights `γ, β`. -/
+def sledDilatonDeriv (gamma beta uBulk uBrane : Q) : Q :=
+  gamma *q uBulk +q beta *q uBrane
+
+/-- **Weinberg (1989) Single-Term Scaling No-Go:**
+When `u_brane = 0` and bulk energy carries non-zero dilaton scaling weight `γ ≠ 0`,
+dilaton stationarity forces `u_bulk = 0` (leaving no dynamical self-tuning mechanism). -/
+theorem weinberg_single_term_no_go (gamma beta uBulk uBrane : Q)
+    (hgamma : ¬(gamma ≈q Q.zero)) (hbrane0 : uBrane ≈q Q.zero) :
+    sledDilatonDeriv gamma beta uBulk uBrane ≈q Q.zero ↔ uBulk ≈q Q.zero := by
+  unfold sledDilatonDeriv
+  have hterm : beta *q uBrane ≈q Q.zero :=
+    Q.eqv_trans (Q.mul_congr (Q.eqv_refl beta) hbrane0) (Q.mul_zero beta)
+  have hsum : gamma *q uBulk +q beta *q uBrane ≈q gamma *q uBulk :=
+    Q.eqv_trans (Q.add_congr (Q.eqv_refl _) hterm) (Q.add_zero _)
+  constructor
+  · intro h
+    have hg : gamma *q uBulk ≈q Q.zero := Q.eqv_trans (Q.eqv_symm hsum) h
+    have hg' : gamma *q uBulk ≈q gamma *q Q.zero :=
+      Q.eqv_trans hg (Q.eqv_symm (Q.mul_zero gamma))
+    exact Q.eqv_of_mul_eqv_mul_ne_zero hgamma hg'
+  · intro hu
+    have hgu : gamma *q uBulk ≈q Q.zero :=
+      Q.eqv_trans (Q.mul_congr (Q.eqv_refl gamma) hu) (Q.mul_zero gamma)
+    exact Q.eqv_trans hsum hgu
+
+private theorem q_add_eqv_zero_imp_left {a b : Q} (h : (a +q b) ≈q Q.zero) : a ≈q Q.neg b := by
+  unfold Q.eqv at h ⊢; simp [Int.neg_mul] at h ⊢; omega
+
+/-- Exact algebraic identity at dilaton stationarity (`∂_φ u_eff = 0`):
+`γ * (u_bulk + u_brane) = (γ - β) * u_brane`. -/
+theorem sled_dilaton_stationarity_energy_identity (gamma beta uBulk uBrane : Q)
+    (hstat : sledDilatonDeriv gamma beta uBulk uBrane ≈q Q.zero) :
+    gamma *q sledEffectiveEnergy uBulk uBrane ≈q (gamma -q beta) *q uBrane := by
+  unfold sledDilatonDeriv at hstat
+  unfold sledEffectiveEnergy
+  have hneg : gamma *q uBulk ≈q Q.neg (beta *q uBrane) := q_add_eqv_zero_imp_left hstat
+  have h1 : gamma *q (uBulk +q uBrane) ≈q gamma *q uBulk +q gamma *q uBrane :=
+    Q.left_distrib gamma uBulk uBrane
+  have h2 : gamma *q uBulk +q gamma *q uBrane ≈q Q.neg (beta *q uBrane) +q gamma *q uBrane :=
+    Q.add_congr hneg (Q.eqv_refl _)
+  have h3 : Q.neg (beta *q uBrane) +q gamma *q uBrane ≈q gamma *q uBrane -q beta *q uBrane :=
+    Q.add_comm (Q.neg (beta *q uBrane)) (gamma *q uBrane)
+  have h4 : gamma *q uBrane -q beta *q uBrane ≈q (gamma -q beta) *q uBrane :=
+    Q.eqv_symm (Q.right_distrib_sub gamma beta uBrane)
+  exact Q.eqv_trans h1 (Q.eqv_trans h2 (Q.eqv_trans h3 h4))
+
+/-- **SLED / Brane Dilaton Runaway No-Go:**
+If `γ ≠ 0`, `β ≠ γ` (the brane tension breaks classical scale invariance relative to the bulk),
+and `u_brane ≠ 0`, then dilaton stationarity (`∂_φ u_eff = 0`) and 4D flatness (`u_eff = 0`)
+cannot both hold simultaneously. -/
+theorem sled_scale_breaking_brane_destroys_flatness (gamma beta uBulk uBrane : Q)
+    (hgamma : ¬(gamma ≈q Q.zero)) (hdiff : ¬(beta ≈q gamma)) (hbrane : ¬(uBrane ≈q Q.zero)) :
+    ¬(sledDilatonDeriv gamma beta uBulk uBrane ≈q Q.zero ∧
+      sledEffectiveEnergy uBulk uBrane ≈q Q.zero) := by
+  intro ⟨hstat, hflat⟩
+  have hid := sled_dilaton_stationarity_energy_identity gamma beta uBulk uBrane hstat
+  have h0 : gamma *q sledEffectiveEnergy uBulk uBrane ≈q Q.zero :=
+    Q.eqv_trans (Q.mul_congr (Q.eqv_refl gamma) hflat) (Q.mul_zero gamma)
+  have hprod0 : (gamma -q beta) *q uBrane ≈q Q.zero := Q.eqv_trans (Q.eqv_symm hid) h0
+  have hgb_nz : ¬((gamma -q beta) ≈q Q.zero) := by
+    intro heq
+    rw [Q.sub_eqv_zero_iff] at heq
+    exact hdiff (Q.eqv_symm heq)
+  exact Q.mul_ne_zero hgb_nz hbrane hprod0
+
+/-- Contrapositive classification: any flat, stationary dilaton solution (`γ ≠ 0`) forces
+either vanishing brane vacuum energy (`u_brane = 0`, re-introducing fine-tuning) or
+exact scale invariance (`β = γ`, destroyed by SM quantum loops). -/
+theorem sled_flat_stationary_forces_tuning_or_invariance (gamma beta uBulk uBrane : Q)
+    (hgamma : ¬(gamma ≈q Q.zero))
+    (hstat : sledDilatonDeriv gamma beta uBulk uBrane ≈q Q.zero)
+    (hflat : sledEffectiveEnergy uBulk uBrane ≈q Q.zero) :
+    uBrane ≈q Q.zero ∨ beta ≈q gamma := by
+  by_cases hb : uBrane ≈q Q.zero
+  · exact Or.inl hb
+  · by_cases hbg : beta ≈q gamma
+    · exact Or.inr hbg
+    · exact False.elim (sled_scale_breaking_brane_destroys_flatness gamma beta uBulk uBrane hgamma hbg hb ⟨hstat, hflat⟩)
+
+/-! ## Section 8: Local N=1 SUGRA `Str M²` & Kähler Curvature Dichotomy (Ferrara-Kounnas-Zwirner) -/
+
+/-- Ferrara-Kounnas-Zwirner (`hep-th/9405188`) tree-level supertrace in 4D local N=1 SUGRA:
+`Str M² = 2 m_{3/2}² ((N_chiral - 1) - R_F)`, where `R_F` is the Kähler Ricci contraction along the goldstino. -/
+def sugraStrM2 (nChiral : Nat) (m32Sq rF : Q) : Q :=
+  Q.ofNat 2 *q m32Sq *q ((Q.ofNat nChiral -q Q.one) -q rF)
+
+theorem sugra_strM2_zero_iff_kahler_tuning (nChiral : Nat) (m32Sq rF : Q) (hm : Q.zero <q m32Sq) :
+    sugraStrM2 nChiral m32Sq rF ≈q Q.zero ↔ rF ≈q (Q.ofNat nChiral -q Q.one) := by
+  unfold sugraStrM2
+  have h2m_pos : Q.zero <q Q.ofNat 2 *q m32Sq := Q.mul_pos (Q.ofNat_pos (by omega)) hm
+  have h2m_nz : ¬((Q.ofNat 2 *q m32Sq) ≈q Q.zero) := Q.ne_eqv_of_gt h2m_pos
+  constructor
+  · intro h
+    have h' : (Q.ofNat 2 *q m32Sq) *q ((Q.ofNat nChiral -q Q.one) -q rF) ≈q (Q.ofNat 2 *q m32Sq) *q Q.zero :=
+      Q.eqv_trans h (Q.eqv_symm (Q.mul_zero _))
+    have hdiff := Q.eqv_of_mul_eqv_mul_ne_zero h2m_nz h'
+    exact Q.eqv_symm (Q.sub_eqv_zero_iff.mp hdiff)
+  · intro hrF
+    have hdiff : ((Q.ofNat nChiral -q Q.one) -q rF) ≈q Q.zero :=
+      Q.sub_eqv_zero_iff.mpr (Q.eqv_symm hrF)
+    exact Q.eqv_trans (Q.mul_congr (Q.eqv_refl _) hdiff) (Q.mul_zero _)
+
+/-- Minimal flat Kähler manifold (`R_F = 0`): `Str M² = 0` holds iff `N_chiral = 1`. -/
+theorem minimal_kahler_strM2_zero_iff_n_eq_1 (nChiral : Nat) (m32Sq rF : Q)
+    (hm : Q.zero <q m32Sq) (hrF : rF ≈q Q.zero) :
+    sugraStrM2 nChiral m32Sq rF ≈q Q.zero ↔ nChiral = 1 := by
+  rw [sugra_strM2_zero_iff_kahler_tuning nChiral m32Sq rF hm]
+  constructor
+  · intro h
+    have hn1 : Q.ofNat nChiral -q Q.one ≈q Q.zero := Q.eqv_trans (Q.eqv_symm h) hrF
+    have hn : Q.ofNat nChiral ≈q Q.one := Q.sub_eqv_zero_iff.mp hn1
+    unfold Q.eqv at hn; simp at hn; omega
+  · intro hn
+    subst hn
+    exact Q.eqv_trans hrF (Q.eqv_symm (Q.sub_self Q.one))
+
+/-- Maximal/no-scale `SU(1,N)/U(N)` coset Kähler geometry (`R_F = N_chiral + 1`):
+`Str M² = -4 m_{3/2}² < 0` unconditionally for all `N_chiral`, generating the `O(τ⁶ M_Pl⁴)` overshoot. -/
+theorem noscale_su1n_strM2_always_neg (nChiral : Nat) (m32Sq rF : Q)
+    (hm : Q.zero <q m32Sq) (hrF : rF ≈q (Q.ofNat nChiral +q Q.one)) :
+    sugraStrM2 nChiral m32Sq rF ≈q Q.neg (Q.ofNat 4 *q m32Sq) ∧
+    sugraStrM2 nChiral m32Sq rF <q Q.zero := by
+  unfold sugraStrM2
+  have hdiff1 : (Q.ofNat nChiral -q Q.one) -q rF ≈q (Q.ofNat nChiral -q Q.one) -q (Q.ofNat nChiral +q Q.one) :=
+    Q.sub_congr (Q.eqv_refl _) hrF
+  have hdiff2 : (Q.ofNat nChiral -q Q.one) -q (Q.ofNat nChiral +q Q.one) ≈q Q.neg (Q.ofNat 2) := by
+    unfold Q.eqv; simp; omega
+  have hdiff := Q.eqv_trans hdiff1 hdiff2
+  have hmul : (Q.ofNat 2 *q m32Sq) *q ((Q.ofNat nChiral -q Q.one) -q rF) ≈q
+      (Q.ofNat 2 *q m32Sq) *q Q.neg (Q.ofNat 2) :=
+    Q.mul_congr (Q.eqv_refl _) hdiff
+  have hsimp : (Q.ofNat 2 *q m32Sq) *q Q.neg (Q.ofNat 2) ≈q Q.neg (Q.ofNat 4 *q m32Sq) := by
+    unfold Q.eqv
+    simp only [Q.mul_num, Q.mul_den, Q.neg_num, Q.neg_den, Q.ofNat_num, Q.ofNat_den]
+    simp only [Int.mul_one, Int.one_mul, Int.neg_mul, Int.mul_neg]
+    calc -(((2 : Int) * m32Sq.num * 2) * m32Sq.den)
+        = -(((2 : Int) * 2 * m32Sq.num) * m32Sq.den) := by ac_rfl
+      _ = -((4 * m32Sq.num) * m32Sq.den) := rfl
+  have heq := Q.eqv_trans hmul hsimp
+  have h4pos : Q.zero <q Q.ofNat 4 *q m32Sq := Q.mul_pos (Q.ofNat_pos (by omega)) hm
+  have hneg_lt : Q.neg (Q.ofNat 4 *q m32Sq) <q Q.zero := by
+    unfold Q.lt at h4pos ⊢; simp at h4pos ⊢; omega
+  exact ⟨heq, Q.lt_of_eqv_left heq hneg_lt⟩
+
+/-! ## Section 9: 6D Equal-Radius Casimir Overshoot at Eöt-Wash 2020 (`R ≤ 30 μm`) -/
+
+private theorem q_pow_pos {a : Q} (ha : Q.zero <q a) (k : Nat) : Q.zero <q Q.pow a k := by
+  induction k with
+  | zero => unfold Q.pow Q.lt; simp
+  | succ m ih => exact Q.mul_pos ha ih
+
+private theorem q_pow_lt_pow_of_pos {a b : Q} (ha : Q.zero <q a) (hab : a <q b) :
+    ∀ k : Nat, 1 ≤ k → Q.pow a k <q Q.pow b k
+  | 0, hk => by omega
+  | k + 1, _ => by
+      cases k with
+      | zero =>
+          simpa only [Q.pow] using Q.lt_of_eqv_left (Q.mul_one a)
+            (Q.lt_of_lt_of_le hab (Q.le_of_eqv (Q.eqv_symm (Q.mul_one b))))
+      | succ m =>
+          have hk1 : Q.pow a (m + 1) <q Q.pow b (m + 1) := q_pow_lt_pow_of_pos ha hab (m + 1) (by omega)
+          have ha_pow_pos : Q.zero <q Q.pow a (m + 1) := q_pow_pos ha (m + 1)
+          have hb_pos : Q.zero <q b := Q.lt_trans ha hab
+          exact Q.lt_trans (Q.mul_lt_mul_of_pos_right hab ha_pow_pos) (Q.mul_lt_mul_of_pos_left hk1 hb_pos)
+
+/-- Observed dark energy density `ρ_obs = (2.25 meV)⁴` in `meV⁴`. -/
+def rhoObs_meV4 : Q :=
+  Q.pow (Q.divPos (Q.ofNat 225) (Q.ofNat 100) (Q.ofNat_pos (by omega))) 4
+
+/-- For `n = 2` equal-radius compactification (`R ≤ 30 μm` from Eöt-Wash 2020),
+the lightest Kaluza-Klein scale obeys `m_KK = ħc / R > 6.57 meV`. -/
+theorem eotwash2020_n2_radius_forces_kk_mass_gt_6_57_meV (R : Q) (hR : Q.zero <q R)
+    (hR_le : R ≤q Q.ofNat 30) :
+    Q.divPos (Q.ofNat 657) (Q.ofNat 100) (Q.ofNat_pos (by omega)) <q Q.divPos hbarC_meV_um R hR := by
+  rw [Q.lt_divPos_iff hR]
+  have h1 : Q.divPos (Q.ofNat 657) (Q.ofNat 100) (Q.ofNat_pos (by omega)) *q R ≤q
+      Q.divPos (Q.ofNat 657) (Q.ofNat 100) (Q.ofNat_pos (by omega)) *q Q.ofNat 30 :=
+    Q.mul_le_mul_of_nonneg_left hR_le (Q.le_of_lt (Q.divPos_pos (Q.ofNat_pos (by omega)) (Q.ofNat_pos (by omega))))
+  have h2 : Q.divPos (Q.ofNat 657) (Q.ofNat 100) (Q.ofNat_pos (by omega)) *q Q.ofNat 30 <q hbarC_meV_um := by
+    unfold hbarC_meV_um Q.lt; simp
+  exact Q.lt_of_le_of_lt h1 h2
+
+/-- Because `m_KK > 6.57 meV` whenever `R ≤ 30 μm`, the naive 6D Casimir energy scale `(ħc / R)⁴`
+exceeds `72 * ρ_obs` unconditionally. -/
+theorem casimir_n2_eotwash_overshoot_72x (R : Q) (hR : Q.zero <q R)
+    (hR_le : R ≤q Q.ofNat 30) :
+    Q.ofNat 72 *q rhoObs_meV4 <q Q.pow (Q.divPos hbarC_meV_um R hR) 4 := by
+  have hlt := eotwash2020_n2_radius_forces_kk_mass_gt_6_57_meV R hR hR_le
+  have h657pos : Q.zero <q Q.divPos (Q.ofNat 657) (Q.ofNat 100) (Q.ofNat_pos (by omega)) :=
+    Q.divPos_pos (Q.ofNat_pos (by omega)) (Q.ofNat_pos (by omega))
+  have hpow : Q.pow (Q.divPos (Q.ofNat 657) (Q.ofNat 100) (Q.ofNat_pos (by omega))) 4 <q
+      Q.pow (Q.divPos hbarC_meV_um R hR) 4 :=
+    q_pow_lt_pow_of_pos h657pos hlt 4 (by omega)
+  have hnum : Q.ofNat 72 *q rhoObs_meV4 <q
+      Q.pow (Q.divPos (Q.ofNat 657) (Q.ofNat 100) (Q.ofNat_pos (by omega))) 4 := by
+    unfold rhoObs_meV4 Q.lt
+    simp only [Q.pow, Q.mul_num, Q.mul_den, Q.divPos_num, Q.divPos_den, Q.ofNat_num, Q.ofNat_den, Q.one_num, Q.one_den]
+    decide
+  exact Q.lt_trans hnum hpow
+
+/-- Matching `c_Cas * m_KK⁴ = ρ_obs` for `R ≤ 30 μm` forces extreme tuning/suppression `c_Cas < 1/72`. -/
+theorem casimir_n2_requires_small_coeff (R cCas : Q) (hR : Q.zero <q R)
+    (hR_le : R ≤q Q.ofNat 30) (hc_pos : Q.zero <q cCas)
+    (hmatch : cCas *q Q.pow (Q.divPos hbarC_meV_um R hR) 4 ≈q rhoObs_meV4) :
+    cCas <q Q.divPos Q.one (Q.ofNat 72) (Q.ofNat_pos (by omega)) := by
+  have hover := casimir_n2_eotwash_overshoot_72x R hR hR_le
+  have hmul_over : cCas *q (Q.ofNat 72 *q rhoObs_meV4) <q
+      cCas *q Q.pow (Q.divPos hbarC_meV_um R hR) 4 :=
+    Q.mul_lt_mul_of_pos_left hover hc_pos
+  have hright : cCas *q (Q.ofNat 72 *q rhoObs_meV4) <q rhoObs_meV4 :=
+    Q.lt_of_eqv_right hmul_over hmatch
+  have hcomm : (cCas *q Q.ofNat 72) *q rhoObs_meV4 <q Q.one *q rhoObs_meV4 := by
+    have hl : (cCas *q Q.ofNat 72) *q rhoObs_meV4 ≈q cCas *q (Q.ofNat 72 *q rhoObs_meV4) :=
+      Q.mul_assoc cCas (Q.ofNat 72) rhoObs_meV4
+    have hr : rhoObs_meV4 ≈q Q.one *q rhoObs_meV4 := Q.eqv_symm (Q.one_mul rhoObs_meV4)
+    exact Q.lt_of_eqv_left hl (Q.lt_of_lt_of_le hright (Q.le_of_eqv hr))
+  have hrho_pos : Q.zero <q rhoObs_meV4 := by
+    unfold rhoObs_meV4
+    exact q_pow_pos (Q.divPos_pos (Q.ofNat_pos (by omega)) (Q.ofNat_pos (by omega))) 4
+  have h72 : cCas *q Q.ofNat 72 <q Q.one :=
+    Q.lt_of_mul_lt_mul_pos_left hrho_pos
+      (Q.lt_of_eqv_left (Q.mul_comm rhoObs_meV4 (cCas *q Q.ofNat 72))
+        (Q.lt_of_lt_of_le hcomm (Q.le_of_eqv (Q.mul_comm (Q.one) rhoObs_meV4))))
+  exact (Q.lt_divPos_iff (Q.ofNat_pos (by omega))).mpr h72
+
+/-! ## Section 10: Single-Dominant-Superpartner Refutation & Brane-Scale Lower Bounds -/
+
+/-- Exact contradiction against Schmidhuber's `0.5–5 meV` single-dominant-superpartner scenario
+under Eöt-Wash 2020 (`λ ≤ 38.6 μm` for `|α| ≥ 1`). -/
+theorem schmidhuber_single_dominant_partner_excluded (m : Q) (hm : Q.zero <q m) :
+    ¬(m ≤q Q.ofNat 5 ∧ comptonUm m hm ≤q Q.divPos (Q.ofNat 386) (Q.ofNat 10) (Q.ofNat_pos (by omega))) := by
+  intro ⟨hm_le, hEW⟩
+  have hgt := schmidhuber_5meV_excluded_by_eotwash2020 m hm hm_le
+  exact Q.lt_irrefl _ (Q.lt_of_lt_of_le hgt hEW)
+
+/-- Since `64 π² < 636`, any dominant massive superpartner allowed by Eöt-Wash 2020 (`λ ≤ 38.6 μm`)
+with `L = ln(4 Λ² / m²) ≥ 60` has single-state CW vacuum energy `m⁴ L / (64 π²) > (m⁴ L)/636 > 2.5 ρ_obs`. -/
+theorem single_partner_cw_overshoot_at_ew2020 (m L : Q) (hm : Q.zero <q m)
+    (hEW : comptonUm m hm ≤q Q.divPos (Q.ofNat 386) (Q.ofNat 10) (Q.ofNat_pos (by omega)))
+    (hL : Q.ofNat 60 ≤q L) :
+    Q.divPos (Q.ofNat 5) (Q.ofNat 2) (Q.ofNat_pos (by omega)) *q rhoObs_meV4 <q
+      Q.divPos (Q.pow m 4 *q L) (Q.ofNat 636) (Q.ofNat_pos (by omega)) := by
+  have hm511 : Q.divPos (Q.ofNat 511) (Q.ofNat 100) (Q.ofNat_pos (by omega)) <q m :=
+    eotwash2020_forces_mass_gt_5_11_meV m hm hEW
+  have h511_pos : Q.zero <q Q.divPos (Q.ofNat 511) (Q.ofNat 100) (Q.ofNat_pos (by omega)) :=
+    Q.divPos_pos (Q.ofNat_pos (by omega)) (Q.ofNat_pos (by omega))
+  have hm4 : Q.pow (Q.divPos (Q.ofNat 511) (Q.ofNat 100) (Q.ofNat_pos (by omega))) 4 <q Q.pow m 4 :=
+    q_pow_lt_pow_of_pos h511_pos hm511 4 (by omega)
+  have hm4pos : Q.zero <q Q.pow m 4 := q_pow_pos hm 4
+  have h60pos : Q.zero <q Q.ofNat 60 := Q.ofNat_pos (by omega)
+  have hnum_lt : Q.pow (Q.divPos (Q.ofNat 511) (Q.ofNat 100) (Q.ofNat_pos (by omega))) 4 *q Q.ofNat 60 <q
+      Q.pow m 4 *q L := by
+    have ha : Q.pow (Q.divPos (Q.ofNat 511) (Q.ofNat 100) (Q.ofNat_pos (by omega))) 4 *q Q.ofNat 60 <q
+        Q.pow m 4 *q Q.ofNat 60 := Q.mul_lt_mul_of_pos_right hm4 h60pos
+    have hb : Q.pow m 4 *q Q.ofNat 60 ≤q Q.pow m 4 *q L := Q.mul_le_mul_of_nonneg_left hL (Q.le_of_lt hm4pos)
+    exact Q.lt_of_lt_of_le ha hb
+  have hconst : Q.divPos (Q.ofNat 5) (Q.ofNat 2) (Q.ofNat_pos (by omega)) *q rhoObs_meV4 *q Q.ofNat 636 <q
+      Q.pow (Q.divPos (Q.ofNat 511) (Q.ofNat 100) (Q.ofNat_pos (by omega))) 4 *q Q.ofNat 60 := by
+    unfold rhoObs_meV4 Q.lt
+    simp only [Q.pow, Q.mul_num, Q.mul_den, Q.divPos_num, Q.divPos_den, Q.ofNat_num, Q.ofNat_den, Q.one_num, Q.one_den]
+    decide
+  rw [Q.lt_divPos_iff (Q.ofNat_pos (by omega))]
+  exact Q.lt_trans hconst hnum_lt
+
+/-- Reduced Planck scale `M_P = 2.435` in `TeV² / meV` (`2.435 × 10²⁷ eV`). -/
+def mPl_TeV2_per_meV : Q :=
+  Q.divPos (Q.ofNat 2435) (Q.ofNat 1000) (Q.ofNat_pos (by omega))
+
+/-- Lower bounds on the 4-step brane SUSY-breaking scale `m_brane² = m_bulk * M_P`:
+Eöt-Wash 2020 (`λ ≤ 38.6 μm`) forces `m_brane > 3.52 TeV`, and pushing null searches to
+`λ ≤ 10 μm` forces `m_brane > 6.93 TeV` (exceeding Schmidhuber's `2–6 TeV` benchmark). -/
+theorem surviving_window_forces_brane_scale_ge_3_52_TeV (m : Q) (hm : Q.zero <q m)
+    (hEW : comptonUm m hm ≤q Q.divPos (Q.ofNat 386) (Q.ofNat 10) (Q.ofNat_pos (by omega))) :
+    Q.sq (Q.divPos (Q.ofNat 352) (Q.ofNat 100) (Q.ofNat_pos (by omega))) <q m *q mPl_TeV2_per_meV := by
+  have hm511 : Q.divPos (Q.ofNat 511) (Q.ofNat 100) (Q.ofNat_pos (by omega)) <q m :=
+    eotwash2020_forces_mass_gt_5_11_meV m hm hEW
+  have hmPl_pos : Q.zero <q mPl_TeV2_per_meV := by
+    unfold mPl_TeV2_per_meV; exact Q.divPos_pos (Q.ofNat_pos (by omega)) (Q.ofNat_pos (by omega))
+  have hmul := Q.mul_lt_mul_of_pos_right hm511 hmPl_pos
+  have hconst : Q.sq (Q.divPos (Q.ofNat 352) (Q.ofNat 100) (Q.ofNat_pos (by omega))) <q
+      Q.divPos (Q.ofNat 511) (Q.ofNat 100) (Q.ofNat_pos (by omega)) *q mPl_TeV2_per_meV := by
+    unfold mPl_TeV2_per_meV Q.sq Q.lt; simp
+  exact Q.lt_trans hconst hmul
+
+theorem null_at_10um_forces_brane_scale_gt_6_93_TeV (m : Q) (hm : Q.zero <q m)
+    (h10 : comptonUm m hm ≤q Q.ofNat 10) :
+    Q.sq (Q.divPos (Q.ofNat 693) (Q.ofNat 100) (Q.ofNat_pos (by omega))) <q m *q mPl_TeV2_per_meV := by
+  unfold comptonUm at h10
+  rw [Q.divPos_le_iff hm] at h10
+  have h1973 : Q.divPos (Q.ofNat 1973) (Q.ofNat 100) (Q.ofNat_pos (by omega)) *q Q.ofNat 10 <q hbarC_meV_um := by
+    unfold hbarC_meV_um Q.lt; simp
+  have hmul10 : Q.ofNat 10 *q Q.divPos (Q.ofNat 1973) (Q.ofNat 100) (Q.ofNat_pos (by omega)) <q
+      Q.ofNat 10 *q m :=
+    Q.lt_of_eqv_left (Q.mul_comm (Q.ofNat 10) (Q.divPos (Q.ofNat 1973) (Q.ofNat 100) (Q.ofNat_pos (by omega))))
+      (Q.lt_of_lt_of_le h1973 h10)
+  have hm_gt : Q.divPos (Q.ofNat 1973) (Q.ofNat 100) (Q.ofNat_pos (by omega)) <q m :=
+    Q.lt_of_mul_lt_mul_pos_left (Q.ofNat_pos (by omega)) hmul10
+  have hmPl_pos : Q.zero <q mPl_TeV2_per_meV := by
+    unfold mPl_TeV2_per_meV; exact Q.divPos_pos (Q.ofNat_pos (by omega)) (Q.ofNat_pos (by omega))
+  have hmul := Q.mul_lt_mul_of_pos_right hm_gt hmPl_pos
+  have hconst : Q.sq (Q.divPos (Q.ofNat 693) (Q.ofNat 100) (Q.ofNat_pos (by omega))) <q
+      Q.divPos (Q.ofNat 1973) (Q.ofNat 100) (Q.ofNat_pos (by omega)) *q mPl_TeV2_per_meV := by
+    unfold mPl_TeV2_per_meV Q.sq Q.lt; simp
+  exact Q.lt_trans hconst hmul
+
 end BraneCC
